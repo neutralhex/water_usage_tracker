@@ -1,7 +1,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define LED 2
+// ESP32-C3 SuperMini built-in LED is on GPIO 8 (Active LOW)
+#define LED 8
 #define REED_SWITCH 5
 #define REED_SWITCH_DEBOUNCE_MS 10
 #define DATA_UPLOAD_INTERVAL_MS 60 * 1000

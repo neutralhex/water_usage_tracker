@@ -35,44 +35,40 @@ void setup() {
 
     reed_count_queue = xQueueCreate(QUEUE_LENGTH, sizeof(uint16_t));
 
-    xTaskCreatePinnedToCore(
+    xTaskCreate(
         status_led_task,
         "Status LED",
-        1024,
+        2048,
         NULL,
         2,
-        NULL,
-        1
+        NULL
     );
 
-    xTaskCreatePinnedToCore(
+    xTaskCreate(
         reed_poll_task,
         "Polling the Reed Switch",
         2048,
         NULL,
         1,
-        NULL,
-        1
+        NULL
     );
 
-    xTaskCreatePinnedToCore(
+    xTaskCreate(
         aggregation_task,
         "Queues the current trigger count",
         2048,
         NULL,
         1,
-        NULL,
-        1
+        NULL
     );
 
-    xTaskCreatePinnedToCore(
+    xTaskCreate(
         influxdb_http_post_task,
         "Uploads the value to influx",
         4096,
         NULL,
         1,
-        NULL,
-        1
+        NULL
     );
 }
 
